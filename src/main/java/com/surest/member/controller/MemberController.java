@@ -25,7 +25,7 @@ public class MemberController {
         this.memberService = memberService;
     }
 
-    // get member by id
+
     @GetMapping("/{id}")
     public ResponseEntity<Member> findById(@PathVariable UUID id) {
 
@@ -37,7 +37,7 @@ public class MemberController {
 
     }
 
-    // get members list with pagination, sorting, and filtering
+
     @GetMapping
     public Page<Member> getAllMembers(
             @RequestParam(defaultValue = "0") int page,
@@ -56,7 +56,7 @@ public class MemberController {
 
     }
 
-    //save members
+
     @PostMapping
     public ResponseEntity<Member> createMember(@Valid @RequestBody CreateMemberRequest request) {
         log.info("Received request: POST /api/v1/members");
@@ -65,6 +65,7 @@ public class MemberController {
 
         return new ResponseEntity<>(member, HttpStatus.CREATED);
     }
+
 
     @PutMapping("/{id}")
     public ResponseEntity<Member> updateMember(@PathVariable UUID id, @Valid @RequestBody CreateMemberRequest request) {
@@ -75,6 +76,7 @@ public class MemberController {
         log.info("Member updated: {}", id);
         return ResponseEntity.ok(updated);
     }
+
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteMember(@PathVariable UUID id) {

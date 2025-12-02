@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -32,7 +31,6 @@ public class GlobalExceptionHandler {
         ex.getBindingResult().getAllErrors().forEach((error) -> {
             errors.put(error.getDefaultMessage(), error.getCode());
         });
-
 
         return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
     }

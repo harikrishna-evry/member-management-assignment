@@ -50,7 +50,6 @@ public class JwtUtilTest {
     void testValidateToken_invalidSignature() {
         String token = jwtUtil.generateToken("hari", List.of("ROLE_USER"));
 
-        // Modify token to break signature
         String tampered = token.substring(0, token.length() - 5) + "abcde";
 
         assertFalse(jwtUtil.validateToken(tampered));
@@ -63,12 +62,12 @@ public class JwtUtilTest {
 
     @Test
     void testValidateToken_expiredToken() throws InterruptedException {
-        // Create JwtUtil with very short expiration time
-        JwtUtil shortLived = new JwtUtil(SECRET, 1); // 1 ms expiration
+
+        JwtUtil shortLived = new JwtUtil(SECRET, 1);
 
         String token = shortLived.generateToken("hari", List.of("ROLE_USER"));
 
-        Thread.sleep(5); // allow token to expire
+        Thread.sleep(5);
 
         assertFalse(shortLived.validateToken(token));
     }

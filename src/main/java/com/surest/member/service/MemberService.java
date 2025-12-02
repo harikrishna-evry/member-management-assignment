@@ -2,7 +2,6 @@ package com.surest.member.service;
 
 import com.surest.member.dto.CreateMemberRequest;
 import com.surest.member.entity.Member;
-import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 
 import java.util.UUID;
@@ -14,6 +13,5 @@ public interface MemberService {
     public Member createMember(CreateMemberRequest request);
     public Member updateMember(UUID id, CreateMemberRequest request);
     public void deleteMember(UUID id);
-
 
 }

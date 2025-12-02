@@ -16,7 +16,6 @@ import static org.mockito.Mockito.*;
 public class MemberControllerTest {
 
 
-
     private MemberService memberService;
     private MemberController controller;
 
