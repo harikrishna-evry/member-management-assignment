@@ -34,7 +34,6 @@ public class MemberServiceImpl implements MemberService {
                 .orElseThrow(() -> new MemberNotFoundException("Member not found with id: " + id));
 
         return member;
-
     }
 
 
@@ -59,8 +58,8 @@ public class MemberServiceImpl implements MemberService {
         } else {
             return memberRepository.findAll(pageable);
         }
-
     }
+
 
     @Override
     public Member createMember(CreateMemberRequest request) {
@@ -77,8 +76,6 @@ public class MemberServiceImpl implements MemberService {
         member.setLastName(request.getLastName());
         member.setDateOfBirth(request.getDateOfBirth());
         member.setEmail(request.getEmail());
-
-       // return memberRepository.save(member);
 
         Member saved = memberRepository.save(member);
 
@@ -106,8 +103,6 @@ public class MemberServiceImpl implements MemberService {
         member.setDateOfBirth(request.getDateOfBirth());
         member.setEmail(request.getEmail());
 
-        //return memberRepository.save(member);
-
         Member updated = memberRepository.save(member);
 
         log.info("Member updated successfully with ID: {}", id);
@@ -125,7 +120,6 @@ public class MemberServiceImpl implements MemberService {
 
         log.info("Member deleted with ID: {}", id);
     }
-
 
 }
 

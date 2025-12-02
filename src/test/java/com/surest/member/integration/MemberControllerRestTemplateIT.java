@@ -71,8 +71,6 @@ class MemberControllerRestTemplateIT {
 
         rest.delete("/api/v1/members/{id}", id);
 
-       // ResponseEntity<Member> after = rest.getForEntity("/api/v1/members/{id}", Member.class, id);
-
         ResponseEntity<String> after = rest.getForEntity("/api/v1/members/{id}", String.class, id);
 
         assertThat(after.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);

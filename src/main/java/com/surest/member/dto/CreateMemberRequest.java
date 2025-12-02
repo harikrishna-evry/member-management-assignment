@@ -2,14 +2,11 @@ package com.surest.member.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jdk.jfr.DataAmount;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.NonNull;
 
 import java.time.LocalDateTime;
-import java.util.Date;
 
 @Data
 @NoArgsConstructor
@@ -21,7 +18,6 @@ public class CreateMemberRequest {
 
     @NotBlank(message = "last name is required")
     private String lastName;
-
 
     private LocalDateTime dateOfBirth;
 

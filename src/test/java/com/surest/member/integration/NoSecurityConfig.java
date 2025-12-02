@@ -8,13 +8,6 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @TestConfiguration
 public class NoSecurityConfig {
-//    @Bean
-//    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-//        http.csrf(csrf -> csrf.disable())
-//                .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
-//        return http.build();
-//    }
-
 
 
     @Bean
@@ -22,7 +15,7 @@ public class NoSecurityConfig {
     public SecurityFilterChain testSecurityFilterChain(HttpSecurity http) throws Exception {
 
         http
-                .securityMatcher("/**")     // apply this filter chain to ALL URLs
+                .securityMatcher("/**")     // apply this filter chain to All urls
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
 

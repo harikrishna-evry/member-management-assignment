@@ -32,11 +32,11 @@ public class JwtUtil {
     public String generateToken(String username, Collection<String> roles) {
 
         Map<String, Object> claims = new HashMap<>();
-      //  claims.put("roles", roles);
+
         Date now = new Date();
         Date expiry = new Date(now.getTime() + expirationMs);
+
         return Jwts.builder()
-              //  .setClaims(claims)
                 .setSubject(username)
                 .setIssuedAt(now)
                 .setExpiration(expiry)
@@ -58,14 +58,4 @@ public class JwtUtil {
         return c.getSubject();
     }
 
-//    @SuppressWarnings("unchecked")
-//    public List<String> getRoles(String token) {
-//
-//        Claims c = Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token).getBody();
-//        Object roles = c.get("roles");
-//        if (roles instanceof Collection) {
-//            return ((Collection<?>) roles).stream().map(Object::toString).collect(Collectors.toList());
-//        }
-//        return Collections.emptyList();
-//    }
 }

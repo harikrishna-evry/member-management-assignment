@@ -48,7 +48,6 @@ public class AuthControllerTest {
         when(jwtUtil.generateToken("mohan", List.of("ROLE_USER")))
                 .thenReturn("fake-jwt-token");
 
-
         AuthResponse response = controller.login(req).getBody();
 
         assertNotNull(response);
